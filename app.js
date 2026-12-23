@@ -7,7 +7,6 @@ try {
 } catch {}
 import { makeWASocket, delay, DisconnectReason, useMultiFileAuthState } from './lib/index.js'
 import { Boom } from '@hapi/boom'
-import pino from 'pino'
 
 const myPhoneNumber = process.env.PHONE_NUMBER
 if (!myPhoneNumber) {
@@ -16,7 +15,6 @@ if (!myPhoneNumber) {
 }
 
 const TEST_JID = `${process.env.TEST_NUMBER || myPhoneNumber}@s.whatsapp.net`
-const logger = pino({ level: 'silent' })
 let testSent = false
 
 const pause = (min, max) => delay(Math.floor(Math.random() * (max - min + 1)) + min)
@@ -142,7 +140,7 @@ const sendTestMessages = async (sock) => {
 
 const connectToWhatsApp = async () => {
    const { state, saveCreds } = await useMultiFileAuthState('session')
-   const sock = makeWASocket({ logger, auth: state })
+   const sock = makeWASocket({ auth: state })
 
    sock.ev.on('creds.update', saveCreds)
 
