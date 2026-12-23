@@ -99,8 +99,8 @@ test('windows browser advertises WIN_HYBRID (WhiskeySockets#2741)', () => {
     assert.equal(n.webInfo.webSubPlatform, proto.ClientPayload.WebInfo.WebSubPlatform.WIN_HYBRID)
 })
 
-test('default WA version is the upstream validated one (WhiskeySockets#2731)', () => {
-    assert.deepEqual(lib.DEFAULT_CONNECTION_CONFIG.version, [2, 3000, 1043857760])
+test('default WA version matches the live WhatsApp Web client_revision', () => {
+    assert.deepEqual(lib.DEFAULT_CONNECTION_CONFIG.version, [2, 3000, 1060532718])
 })
 
 test('fetchLatestBaileysVersion fetches a version online', { skip: !!process.env.OFFLINE }, async () => {
