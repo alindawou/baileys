@@ -34,11 +34,8 @@ export function bindWaitForConnectionUpdate(ev: any): (check: any, timeoutMs: an
 export function fetchLatestBaileysVersion(options?: {}): Promise<{
     version: number[];
     isLatest: boolean;
-    error?: undefined;
-} | {
-    version: number[];
-    isLatest: boolean;
-    error: unknown;
+    source: 'web.whatsapp.com' | 'whiskeysockets' | 'default';
+    error?: unknown;
 }>;
 export function fetchLatestWaWebVersion(options?: {}): Promise<{
     version: number[];

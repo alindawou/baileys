@@ -222,3 +222,11 @@ console.log(`Version: ${version}, up to date: ${isLatest}`);
 ```
 
 If the version is invalid, WhatsApp rejects the connection during the handshake.
+
+`fetchLatestBaileysVersion` reads web.whatsapp.com first (`source: 'web.whatsapp.com'`), then the
+WhiskeySockets list, then the default. If you cache the version, drop the cache when a connection
+closes with status `405` (client_too_old) and fetch it again before reconnecting:
+
+```js
+if (lastDisconnect?.error?.output?.statusCode === 405) cachedVersion = null;
+```
