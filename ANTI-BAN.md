@@ -163,23 +163,26 @@ sock.ev.on('connection.update', async ({ connection, lastDisconnect }) => {
 - Duration: 24h to 7 days
 - Solution: stop all activity, wait, then resume slowly
 
-### Permanent ban
-- Code `DisconnectReason.loggedOut` (401) in `connection.update`
-- The number is permanently disabled on WhatsApp
-- Only option: contact WhatsApp support (often ineffective)
+### Permanent ban or logout
+- `DisconnectReason.loggedOut` (401): the device was unlinked, or the number was banned. The session files are no longer valid.
+- `DisconnectReason.forbidden` (403): WhatsApp refuses the account (banned or restricted).
+- In both cases, **do not reconnect automatically**. Each new attempt on a refused account is one more signal against the number. Stop, and let a human check the phone.
+- Only option for a real ban: contact WhatsApp support (often ineffective)
 
 ```js
+import { DisconnectReason } from '@alindawou/baileys';
+
 sock.ev.on('connection.update', ({ connection, lastDisconnect }) => {
+    if (connection !== 'close') return;
     const code = lastDisconnect?.error?.output?.statusCode;
 
-    if (code === 401) {
-        console.error('ACCOUNT PERMANENTLY BANNED — stop the bot');
-        process.exit(1);
+    if (code === DisconnectReason.loggedOut || code === DisconnectReason.forbidden) {
+        console.error(`Session refused (${code}): stopping, no automatic reconnection`);
+        return;
     }
 
-    if (code === 403) {
-        console.warn('ACCOUNT TEMPORARILY BANNED — wait 24-48h');
-    }
+    if (code === 405) cachedVersion = null; // client_too_old: refetch the version first
+    reconnect();
 });
 ```
 
@@ -209,7 +212,7 @@ Rules:
 The version declared in `lib/Defaults/index.js` must stay valid.
 
 ```js
-const version = [2, 3000, 1043857760]; // update regularly
+const version = [2, 3000, 1060532718]; // update regularly
 ```
 
 To get the current valid version:
@@ -222,3 +225,11 @@ console.log(`Version: ${version}, up to date: ${isLatest}`);
 ```
 
 If the version is invalid, WhatsApp rejects the connection during the handshake.
+
+`fetchLatestBaileysVersion` reads web.whatsapp.com first (`source: 'web.whatsapp.com'`), then the
+WhiskeySockets list, then the default. If you cache the version, drop the cache when a connection
+closes with status `405` (client_too_old) and fetch it again before reconnecting:
+
+```js
+if (lastDisconnect?.error?.output?.statusCode === 405) cachedVersion = null;
+```

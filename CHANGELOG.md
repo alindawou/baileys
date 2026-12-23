@@ -1,12 +1,25 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 — 2026-12-23
+
+Synced with [`@itsliaaa/baileys`](https://github.com/itsliaaa/baileys) 0.5.6 (from 0.3.16).
 
 ### Added
 - `sock.createRouter()`: message router with commands (with or without prefix), text patterns, button handlers, message type handlers, menus (buttons or list, sub menus, typed number answers), middlewares, per-chat session and fallback.
+- From upstream: `form_message` native flow, `HttpError` and `lib/Addon` helpers (cache, mutex, queue, QR, file type and audio waveform).
 
 ### Changed
+- `fetchLatestBaileysVersion` reads the live version from web.whatsapp.com first, then the WhiskeySockets list, then the default, and returns which one it used in `source`.
+- Default WhatsApp Web version bumped to `2.3000.1060532718`.
+- From upstream: dependencies replaced by `@itsliaaa/starforge` (pre-release, pinned to `0.0.0-alpha.13`) and `whatsapp-rust-bridge`. `@hapi/boom` and `pino` are gone: errors are `HttpError` (still exposes `isBoom` and `output.statusCode`) and the default logger is silent. Pass your own `logger` to see logs.
+- From upstream: file and SQLite auth states write atomically behind a mutex, sticker packs are built in parallel, and messages are re-sent after a phash mismatch.
 - Conversational form default messages and keywords are now in English, and emojis were removed from docs, logs and default texts.
+
+### Fixed
+- The demo app no longer reconnects after a 401 (logged out) or 403 (account refused). ANTI-BAN.md had the two codes mixed up.
+
+### Removed
+- Source maps (dropped upstream).
 
 ## 1.0.0 — 2026-09-24
 
