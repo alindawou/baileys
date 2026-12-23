@@ -6,7 +6,6 @@ try {
    })
 } catch {}
 import { makeWASocket, delay, DisconnectReason, useMultiFileAuthState } from './lib/index.js'
-import { Boom } from '@hapi/boom'
 
 const myPhoneNumber = process.env.PHONE_NUMBER
 if (!myPhoneNumber) {
@@ -152,7 +151,9 @@ const connectToWhatsApp = async () => {
          const code = await sock.requestPairingCode(myPhoneNumber)
          console.log('Pairing code :', code)
       } else if (connection === 'close') {
-         const shouldReconnect = new Boom(lastDisconnect?.error)?.output?.statusCode !== DisconnectReason.loggedOut
+         const statusCode = lastDisconnect?.error?.output?.statusCode
+         // 401 (logged out) and 403 (account refused): reconnecting again only makes things worse
+         const shouldReconnect = statusCode !== DisconnectReason.loggedOut && statusCode !== DisconnectReason.forbidden
          console.log('Connection closed because', lastDisconnect?.error?.message, ', reconnecting:', shouldReconnect)
          if (shouldReconnect) connectToWhatsApp()
       } else if (connection === 'open') {
