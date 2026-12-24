@@ -19,7 +19,7 @@ Ported from [`WhiskeySockets/Baileys`](https://github.com/WhiskeySockets/Baileys
 - Communities: leaving, promoting and demoting admins, join approval mode, announcement group, participant phone numbers and addressing mode now match WhatsApp Web.
 
 ### Changed
-- npm releases are published from GitHub Actions with trusted publishing (no npm token) when a `v*` tag is pushed, after the tests pass.
+- Releases after 1.3.0 are built by GitHub Actions when a `v*` tag is pushed, after the tests pass: staged on npm with trusted publishing (no npm token), then approved by the maintainer with 2FA; published to GitHub Packages directly. See `RELEASING.md`.
 - Tests run on every push and pull request (Node 22 and 24).
 - The `preinstall` Node version check is removed: npm 12 no longer runs install scripts by default. `engines` declares the supported Node versions.
 - Node 22 or later is now required (`engines`: `>=22`). Node 20 reached its end of life in April 2026, and on Node 20 the bundled `@itsliaaa/starforge` needs the optional `better-sqlite3` package, without which it fails at runtime.

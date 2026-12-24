@@ -1,0 +1,37 @@
+# Releasing
+
+Releases go to npm (`@alindawou/baileys`) and GitHub Packages from the `Publish Package` workflow
+(`.github/workflows/publish.yaml`). No npm token is stored anywhere: npm trusts this workflow through
+trusted publishing (OIDC), and every npm release waits for a maintainer's approval.
+
+## Steps
+
+1. On `main`, with the tests green:
+   - set `version` in `package.json` (semver: `1.3.x` fixes, `1.x.0` features, `2.0.0` API changes);
+   - move the changes to a new section of `CHANGELOG.md`, dated.
+2. Commit (`chore(release): 1.3.1`), push `main`, then tag and push the tag:
+   ```bash
+   git tag -a v1.3.1 -m "v1.3.1"
+   git push origin v1.3.1
+   ```
+3. The workflow checks the tag matches `package.json`, runs the tests, then:
+   - **npm**: stages the version (`npm stage publish --provenance`). It is not installable yet.
+   - **GitHub Packages**: publishes it directly.
+4. Approve the npm release: npmjs.com → the package → **Staged Packages** → **Approve**, confirmed with
+   your security key. Or from a terminal: `npm stage list @alindawou/baileys`, then
+   `npm stage approve <stage-id>`.
+5. Create the GitHub release from the tag, with the `CHANGELOG.md` section as notes.
+6. Check: `npm view @alindawou/baileys version`, and a fresh install in an empty folder.
+
+A version with a hyphen (`1.4.0-beta.1`) goes to the `next` dist-tag instead of `latest`.
+
+## If something goes wrong
+
+- **Tag and `package.json` differ**: the workflow stops before publishing. Delete the tag
+  (`git push --delete origin v1.3.1`, `git tag -d v1.3.1`), fix, tag again.
+- **Bad staged version**: reject it on npmjs.com (or `npm stage reject <stage-id>`); nothing was public.
+- **Bad published version**: publish a fixed patch version. Use `npm deprecate` on the bad one rather
+  than unpublishing.
+- **npm trusted publisher**: npmjs.com → package → Settings → Trusted Publisher must name
+  `alindawou` / `baileys` / `publish.yaml`. `repository.url` in `package.json` must match the GitHub
+  repository.

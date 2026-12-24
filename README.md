@@ -164,7 +164,7 @@ npm i --save-exact @alindawou/baileys --registry=https://npm.pkg.github.com
 ```
 
 > [!TIP]
-> Releases follow semver: `1.3.x` only fixes bugs, `1.x.0` adds features, `2.0.0` would change the API. Each release is tested and published from GitHub Actions with npm provenance.
+> Releases follow semver: `1.3.x` only fixes bugs, `1.x.0` adds features, `2.0.0` would change the API. From 1.3.1 on, each release is tested and staged by GitHub Actions with npm provenance, then approved by the maintainer with 2FA before it goes live. See [RELEASING.md](RELEASING.md).
 
 #### Import (ESM & CJS)
 

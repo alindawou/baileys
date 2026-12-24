@@ -1,7 +1,10 @@
 name: Publish Package
 
-# Publishes to npm and GitHub Packages when a version tag (v1.2.3) is pushed.
-# npm uses trusted publishing (OIDC): no npm token is stored in the repository.
+# Runs when a version tag (v1.2.3) is pushed.
+# npm: trusted publishing (OIDC, no npm token in the repository) with staged publishing:
+# the version waits on npmjs.com until a maintainer approves it with 2FA
+# (Staged Packages tab, or `npm stage approve <stage-id>`).
+# GitHub Packages: published directly.
 on:
   push:
     tags:
@@ -25,7 +28,7 @@ jobs:
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
 
-      # trusted publishing needs npm 11.5.1 or later
+      # staged publishing needs npm 11.15.0 or later
       - run: npm install -g npm@latest
 
       - name: Check the tag matches package.json
@@ -40,14 +43,24 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
 
-      - name: Publish to npm
+      - name: Pick the dist-tag
+        id: tag
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          case "$VERSION" in
+            *-*) echo "dist=next" >> "$GITHUB_OUTPUT" ;;
+            *) echo "dist=latest" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Stage the npm release (approve it on npmjs.com)
         run: |
           NAME=$(node -p "require('./package.json').name")
           VERSION=$(node -p "require('./package.json').version")
           if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
             echo "$NAME@$VERSION is already on npm, skipping"
           else
-            npm publish --access public --tag latest
+            npm stage publish --provenance --tag ${{ steps.tag.outputs.dist }}
+            echo "::notice::$NAME@$VERSION is staged on npm: approve it in the Staged Packages tab on npmjs.com"
           fi
 
       - name: Setup GitHub Packages
@@ -59,6 +72,13 @@ jobs:
           package-manager-cache: false
 
       - name: Publish to GitHub Packages
-        run: npm publish --tag latest
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "$NAME@$VERSION is already on GitHub Packages, skipping"
+          else
+            npm publish --tag ${{ steps.tag.outputs.dist }}
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
