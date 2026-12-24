@@ -73,6 +73,7 @@
    - [External Ad Reply](#external-ad-reply)
    - [Group Status](#group-status)
    - [Channel Status](#channel-status)
+   - [Close Friends Status](#close-friends-status)
    - [Channel Question](#channel-question)
    - [Lottie Sticker](#lottie-sticker)
    - [Raw](#raw)
@@ -1287,6 +1288,28 @@ sock.sendMessage('1231111111111@newsletter', {
 
 // View counts of the channel's statuses
 const statuses = await sock.newsletterFetchViews('1231111111111@newsletter', { kind: 'status' })
+```
+
+#### Close Friends Status
+
+> [!NOTE]
+> `statusAudience` only marks the status (purple ring, list name and emoji). Who receives it is still decided by `statusJidList`.
+
+```javascript
+sock.sendMessage('status@broadcast', {
+   text: 'Only for my close friends'
+}, {
+   statusJidList: ['22900000000@s.whatsapp.net'],
+   statusAudience: { name: 'Family', emoji: '🏠' } // --- Or {} for "Close friends"
+})
+
+// --- Who sees your statuses, and your lists (replaces the whole setting)
+const { StatusDistributionMode } = proto.SyncActionValue.StatusPrivacyAction
+await sock.updateStatusAudience({
+   mode: StatusDistributionMode.CLOSE_FRIENDS,
+   customLists: [{ listId: 'close-friends', isSelected: true, userJid: ['22900000000@s.whatsapp.net'] }]
+})
+// --- A 409 means another device changed it meanwhile: start again from the new settings.update value
 ```
 
 #### Channel Question
