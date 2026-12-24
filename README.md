@@ -1703,6 +1703,9 @@ console.log('Got group info from invite code', ':', group)
 
 // --- Update bot member label
 sock.updateMemberLabel(jid, '@alindawou/baileys')
+
+// --- Same, with the "Admin" badge next to your name (if you are an admin; leaving it out turns it off)
+sock.updateMemberLabel(jid, '@alindawou/baileys', { showAdminBadge: true })
 ```
 
 #### Community Management
