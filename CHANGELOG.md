@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.3.0 — 2026-12-24
+
+Ported from [`WhiskeySockets/Baileys`](https://github.com/WhiskeySockets/Baileys) (see `UPSTREAM_SYNC.md`).
+
+### Added
+- Chat themes: `sendMessage(jid, { chatTheme: { colorScheme?, wallpaper? } })` sets the colors and wallpaper of a group or private chat (`false` removes them); `chat-theme.update` reports changes. Shown by WhatsApp for Android only.
+- Close friends and custom list statuses: `sendMessage('status@broadcast', content, { statusAudience: { name, emoji } })`, and `sock.updateStatusAudience(setting)` to choose who sees your statuses.
+- `updateMemberLabel(jid, label, { showAdminBadge })` shows the "Admin" badge with your member tag; `group.member-tag.update` reports `showAdminBadge` and removed tags.
+- A channel quiz can be asked with `correctAnswer` alone; the answer must be one of the options.
+- `groupInvite` content takes `jpegThumbnail` and `groupType`.
+
+### Fixed
+- A group invite card is sent even when the group has no picture (it failed with `item-not-found`).
+- `groupFetchAllParticipating` asks again for large groups that come back without their participants, and skips groups in error.
+- Accepting an invite that needs admin approval returns the group jid; `groupRevokeInviteV4` reports a participant error.
+- Missing group times are `undefined` instead of `NaN`.
+- Communities: leaving, promoting and demoting admins, join approval mode, announcement group, participant phone numbers and addressing mode now match WhatsApp Web.
+
+### Changed
+- npm releases are published from GitHub Actions with trusted publishing (no npm token) when a `v*` tag is pushed, after the tests pass.
+- Tests run on every push and pull request (Node 20, 22 and 24).
+- The `preinstall` Node version check is removed: npm 12 no longer runs install scripts by default. `engines` still declares Node 20+.
+
 ## 1.2.1 — 2026-12-24
 
 ### Added

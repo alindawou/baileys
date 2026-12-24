@@ -12,6 +12,9 @@
    <a href="https://github.com/alindawou/baileys">
       <img src="https://img.shields.io/github/stars/alindawou/baileys?style=for-the-badge&logo=github"/>
    </a>
+   <a href="https://github.com/alindawou/baileys/actions/workflows/tests.yml">
+      <img src="https://img.shields.io/github/actions/workflow/status/alindawou/baileys/tests.yml?branch=main&label=tests&style=for-the-badge&logo=github"/>
+   </a>
    <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge"/>
    </a>
@@ -137,14 +140,14 @@ This fork designed for production use with a focus on clarity and safety:
 - Via `package.json`
 
 ```json
-# NPM
+# NPM (pin an exact version, then upgrade on purpose after reading CHANGELOG.md)
 "dependencies": {
-   "@alindawou/baileys": "latest"
+   "@alindawou/baileys": "1.3.0"
 }
 
-# GitHub
+# GitHub, at a release tag
 "dependencies": {
-   "@alindawou/baileys": "github:alindawou/baileys"
+   "@alindawou/baileys": "github:alindawou/baileys#v1.3.0"
 }
 ```
 
@@ -152,11 +155,14 @@ This fork designed for production use with a focus on clarity and safety:
 
 ```bash
 # NPM
-npm i @alindawou/baileys@latest
+npm i --save-exact @alindawou/baileys
 
-# GitHub
-npm i github:alindawou/baileys
+# GitHub Packages (needs a GitHub token with read:packages in ~/.npmrc)
+npm i --save-exact @alindawou/baileys --registry=https://npm.pkg.github.com
 ```
+
+> [!TIP]
+> Releases follow semver: `1.3.x` only fixes bugs, `1.x.0` adds features, `2.0.0` would change the API. Each release is tested and published from GitHub Actions with npm provenance.
 
 #### Import (ESM & CJS)
 
