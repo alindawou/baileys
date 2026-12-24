@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 — 2026-12-24
 
 ### Added
 - `sock.newsletterFetchViews(jid, { kind, count })`: view counts of a channel's latest posts or statuses (admins only). `newsletterFetchMessages` also keeps `views` on each post.
