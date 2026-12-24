@@ -602,8 +602,7 @@ sock.sendMessage('1211111111111@newsletter', {
    poll: {
       name: 'Quiz',
       values: ['Yes', 'No'],
-      correctAnswer: 'Yes',
-      pollType: 1
+      correctAnswer: 'Yes' // must be one of values; pollType: 1 is optional
    }
 }, {
    quoted: message
