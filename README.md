@@ -71,6 +71,7 @@
    - [Ephemeral](#ephemeral)
    - [External Ad Reply](#external-ad-reply)
    - [Group Status](#group-status)
+   - [Channel Status](#channel-status)
    - [Lottie Sticker](#lottie-sticker)
    - [Raw](#raw)
    - [Secure Meta Service Label](#secure-meta-service-label)
@@ -1250,6 +1251,25 @@ sock.sendMessage(jid, {
    caption: 'Group Status!',
    groupStatus: true
 })
+```
+
+#### Channel Status
+
+> [!NOTE]
+> It only works in channels (`@newsletter`) where you are admin, and only where WhatsApp has enabled channel statuses. The status disappears after 24 hours.
+
+```javascript
+sock.sendMessage('1231111111111@newsletter', {
+   image: {
+      url: './path/to/image.jpg'
+   },
+   caption: 'Channel Status!'
+}, {
+   newsletterStatus: true
+})
+
+// View counts of the channel's statuses
+const statuses = await sock.newsletterFetchViews('1231111111111@newsletter', { kind: 'status' })
 ```
 
 #### Lottie Sticker
