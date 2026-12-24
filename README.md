@@ -72,6 +72,7 @@
    - [External Ad Reply](#external-ad-reply)
    - [Group Status](#group-status)
    - [Channel Status](#channel-status)
+   - [Channel Question](#channel-question)
    - [Lottie Sticker](#lottie-sticker)
    - [Raw](#raw)
    - [Secure Meta Service Label](#secure-meta-service-label)
@@ -1270,6 +1271,18 @@ sock.sendMessage('1231111111111@newsletter', {
 
 // View counts of the channel's statuses
 const statuses = await sock.newsletterFetchViews('1231111111111@newsletter', { kind: 'status' })
+```
+
+#### Channel Question
+
+> [!NOTE]
+> It only works in channels (`@newsletter`). Followers get a "Reply" button and their answers reach the channel admins privately.
+
+```javascript
+sock.sendMessage('1231111111111@newsletter', {
+   text: 'Which city should host the next meetup?',
+   question: true
+})
 ```
 
 #### Lottie Sticker

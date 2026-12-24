@@ -4,6 +4,8 @@ import assert from 'node:assert/strict'
 
 const ROOT = new URL('..', import.meta.url).pathname.replace(/\/$/, '')
 const nl = await import(`${ROOT}/lib/Socket/newsletter.js`)
+const lib = await import(`${ROOT}/lib/index.js`)
+const { proto } = await import(`${ROOT}/WAProto/index.js`)
 
 test('newsletterCreate reads the channel from the new xwa2_notify_newsletter_on_join key', () => {
     const created = { id: '120363000000000000@newsletter', thread_metadata: { name: { text: 'Mougni' }, description: { text: 'Badges' }, invite: 'abc', subscribers_count: '0', creation_time: '1766500000' }, viewer_metadata: { mute: 'OFF' } }
@@ -27,7 +29,6 @@ test('newsletterCreate falls back to the requested name when the reply has no th
     assert.equal(parsed.subscribers, undefined)
 })
 
-const { proto } = await import(`${ROOT}/WAProto/index.js`)
 
 test('view counts are read from <views_count> on posts and on nested statuses', () => {
     const plaintext = (text) => ({ tag: 'plaintext', attrs: {}, content: proto.Message.encode({ conversation: text }).finish() })
@@ -44,4 +45,17 @@ test('view counts are read from <views_count> on posts and on nested statuses', 
     ] }] }
     assert.equal(nl.parseNewsletterViewItems(statuses)[0].views, 5)
     assert.deepEqual(nl.parseNewsletterViewItems(undefined), [])
+})
+
+
+test('a channel question wraps the text in questionMessage with isQuestion on the text', async () => {
+    const msg = await lib.generateWAMessageContent({ text: 'Quelle ville ?', question: true, linkPreview: false }, { logger: undefined })
+    const text = msg.questionMessage?.message?.extendedTextMessage
+    assert.equal(text?.text, 'Quelle ville ?')
+    assert.equal(text?.contextInfo?.isQuestion, true)
+    assert.equal(lib.normalizeMessageContent(msg).extendedTextMessage?.text, 'Quelle ville ?')
+    await assert.rejects(
+        lib.generateWAMessageContent({ location: { degreesLatitude: 6.37, degreesLongitude: 2.39 }, question: true }, { logger: undefined }),
+        /Only text messages/
+    )
 })
