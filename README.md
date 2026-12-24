@@ -1552,6 +1552,9 @@ sock.newsletterChangeOwner('1231111111111@newsletter', '6281111111111@s.whatsapp
 // --- Update newsletter
 sock.newsletterUpdate('1231111111111@newsletter', { name: '@alindawou/baileys' })
 
+// --- Allowed reactions on posts: 'ALL' (any emoji), 'BASIC' (default set) or 'NONE'
+sock.newsletterReactionMode('1231111111111@newsletter', 'BASIC')
+
 // --- Change name
 sock.newsletterUpdateName('1231111111111@newsletter', '@alindawou/baileys')
 

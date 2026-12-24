@@ -59,3 +59,7 @@ test('a channel question wraps the text in questionMessage with isQuestion on th
         /Only text messages/
     )
 })
+
+test('channel reaction modes are the three WhatsApp offers', () => {
+    assert.deepEqual(nl.NEWSLETTER_REACTION_MODES, ['ALL', 'BASIC', 'NONE'])
+})
