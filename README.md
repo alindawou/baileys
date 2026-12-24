@@ -71,6 +71,8 @@
    - [Ephemeral](#ephemeral)
    - [External Ad Reply](#external-ad-reply)
    - [Group Status](#group-status)
+   - [Channel Status](#channel-status)
+   - [Channel Question](#channel-question)
    - [Lottie Sticker](#lottie-sticker)
    - [Raw](#raw)
    - [Secure Meta Service Label](#secure-meta-service-label)
@@ -1252,6 +1254,37 @@ sock.sendMessage(jid, {
 })
 ```
 
+#### Channel Status
+
+> [!NOTE]
+> It only works in channels (`@newsletter`) where you are admin, and only where WhatsApp has enabled channel statuses. The status disappears after 24 hours.
+
+```javascript
+sock.sendMessage('1231111111111@newsletter', {
+   image: {
+      url: './path/to/image.jpg'
+   },
+   caption: 'Channel Status!'
+}, {
+   newsletterStatus: true
+})
+
+// View counts of the channel's statuses
+const statuses = await sock.newsletterFetchViews('1231111111111@newsletter', { kind: 'status' })
+```
+
+#### Channel Question
+
+> [!NOTE]
+> It only works in channels (`@newsletter`). Followers get a "Reply" button and their answers reach the channel admins privately.
+
+```javascript
+sock.sendMessage('1231111111111@newsletter', {
+   text: 'Which city should host the next meetup?',
+   question: true
+})
+```
+
 #### Lottie Sticker
 
 > [!NOTE]
@@ -1545,7 +1578,12 @@ console.dir(newsletters, { depth: null })
 
 // --- Fetch newsletter messages
 const messages = sock.newsletterFetchMessages('jid', '1231111111111@newsletter', 50, 0, 0)
-console.dir(messages, { depth: null })
+console.dir(messages, { depth: null }) // each post also carries `views` when WhatsApp sends it
+
+// --- View counts of the latest posts or statuses (admins only)
+const posts = await sock.newsletterFetchViews('1231111111111@newsletter', { kind: 'post', count: 20 })
+const statuses = await sock.newsletterFetchViews('1231111111111@newsletter', { kind: 'status' })
+// [{ serverId, id, timestamp, views, text }]
 
 // --- Delete newsletter
 sock.newsletterDelete('1231111111111@newsletter')

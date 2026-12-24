@@ -1,0 +1,61 @@
+// Channel (newsletter) helpers ported from the SendZap microservice
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+
+const ROOT = new URL('..', import.meta.url).pathname.replace(/\/$/, '')
+const nl = await import(`${ROOT}/lib/Socket/newsletter.js`)
+const lib = await import(`${ROOT}/lib/index.js`)
+const { proto } = await import(`${ROOT}/WAProto/index.js`)
+
+test('newsletterCreate reads the channel from the new xwa2_notify_newsletter_on_join key', () => {
+    const created = { id: '120363000000000000@newsletter', thread_metadata: { name: { text: 'Mougni' }, description: { text: 'Badges' }, invite: 'abc', subscribers_count: '0', creation_time: '1766500000' }, viewer_metadata: { mute: 'OFF' } }
+    assert.equal(nl.pickNewsletterCreateResult({ xwa2_newsletter_create: null, xwa2_notify_newsletter_on_join: created }), created)
+    assert.equal(nl.pickNewsletterCreateResult({ xwa2_newsletter_create: created }), created)
+    assert.equal(nl.pickNewsletterCreateResult({}), null)
+    const parsed = nl.parseNewsletterCreateResponse(created)
+    assert.equal(parsed.id, created.id)
+    assert.equal(parsed.name, 'Mougni')
+    assert.equal(parsed.description, 'Badges')
+    assert.equal(parsed.invite, 'abc')
+    assert.equal(parsed.subscribers, 0)
+    assert.equal(parsed.mute_state, 'OFF')
+})
+
+test('newsletterCreate falls back to the requested name when the reply has no thread metadata', () => {
+    const parsed = nl.parseNewsletterCreateResponse({ id: '1@newsletter' }, { name: 'Mougni', description: 'Badges' })
+    assert.equal(parsed.name, 'Mougni')
+    assert.equal(parsed.description, 'Badges')
+    assert.equal(parsed.invite, null)
+    assert.equal(parsed.subscribers, undefined)
+})
+
+
+test('view counts are read from <views_count> on posts and on nested statuses', () => {
+    const plaintext = (text) => ({ tag: 'plaintext', attrs: {}, content: proto.Message.encode({ conversation: text }).finish() })
+    const messages = { tag: 'messages', attrs: {}, content: [
+        { tag: 'message', attrs: { server_id: '101', id: 'A', t: '1766500000' }, content: [plaintext('Bonjour'), { tag: 'views_count', attrs: { count: '42' } }] },
+        { tag: 'message', attrs: { server_id: '102' }, content: [] }
+    ] }
+    assert.deepEqual(nl.parseNewsletterViewItems(messages), [
+        { serverId: 101, id: 'A', timestamp: 1766500000, views: 42, text: 'Bonjour' },
+        { serverId: 102, id: null, timestamp: null, views: null, text: null }
+    ])
+    const statuses = { tag: 'statuses', attrs: {}, content: [{ tag: 'status_list', attrs: {}, content: [
+        { tag: 'status', attrs: { server_id: '7' }, content: [{ tag: 'views_count', attrs: { count: '5' } }] }
+    ] }] }
+    assert.equal(nl.parseNewsletterViewItems(statuses)[0].views, 5)
+    assert.deepEqual(nl.parseNewsletterViewItems(undefined), [])
+})
+
+
+test('a channel question wraps the text in questionMessage with isQuestion on the text', async () => {
+    const msg = await lib.generateWAMessageContent({ text: 'Quelle ville ?', question: true, linkPreview: false }, { logger: undefined })
+    const text = msg.questionMessage?.message?.extendedTextMessage
+    assert.equal(text?.text, 'Quelle ville ?')
+    assert.equal(text?.contextInfo?.isQuestion, true)
+    assert.equal(lib.normalizeMessageContent(msg).extendedTextMessage?.text, 'Quelle ville ?')
+    await assert.rejects(
+        lib.generateWAMessageContent({ location: { degreesLatitude: 6.37, degreesLongitude: 2.39 }, question: true }, { logger: undefined }),
+        /Only text messages/
+    )
+})

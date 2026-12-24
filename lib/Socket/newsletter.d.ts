@@ -1,13 +1,39 @@
+export function parseNewsletterViewItems(parent: any): {
+    serverId: number;
+    id: string | null;
+    timestamp: number | null;
+    views: number | null;
+    text: string | null;
+}[];
+export function pickNewsletterCreateResult(data: any): any;
+export function parseNewsletterCreateResponse(response: any, fallback?: {
+    name?: string;
+    description?: string;
+}): {
+    id: any;
+    owner: undefined;
+    name: any;
+    creation_time: number | undefined;
+    description: any;
+    invite: any;
+    subscribers: number | undefined;
+    verification: any;
+    picture: {
+        id: any;
+        directPath: any;
+    };
+    mute_state: any;
+};
 export function makeNewsletterSocket(config: any): {
     executeWMexQuery: (variables: any, queryId: any, dataPath: any) => Promise<any>;
     newsletterCreate: (name: any, description: any) => Promise<{
         id: any;
         owner: undefined;
         name: any;
-        creation_time: number;
+        creation_time: number | undefined;
         description: any;
         invite: any;
-        subscribers: number;
+        subscribers: number | undefined;
         verification: any;
         picture: {
             id: any;
@@ -30,6 +56,16 @@ export function makeNewsletterSocket(config: any): {
     newsletterReactMessage: (jid: any, serverId: any, reaction: any) => Promise<void>;
     newsletterFetchMessages: (type: any, key: any, count: any, after: any, before: any) => Promise<{
         [k: string]: any;
+    }[]>;
+    newsletterFetchViews: (jid: string, options?: {
+        kind?: 'post' | 'status';
+        count?: number;
+    }) => Promise<{
+        serverId: number;
+        id: string | null;
+        timestamp: number | null;
+        views: number | null;
+        text: string | null;
     }[]>;
     subscribeNewsletterUpdates: (jid: any) => Promise<{
         duration: any;

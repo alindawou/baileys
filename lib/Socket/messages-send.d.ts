@@ -68,6 +68,16 @@ export function makeMessagesSocket(config: any): {
     newsletterFetchMessages: (type: any, key: any, count: any, after: any, before: any) => Promise<{
         [k: string]: any;
     }[]>;
+    newsletterFetchViews: (jid: string, options?: {
+        kind?: 'post' | 'status';
+        count?: number;
+    }) => Promise<{
+        serverId: number;
+        id: string | null;
+        timestamp: number | null;
+        views: number | null;
+        text: string | null;
+    }[]>;
     subscribeNewsletterUpdates: (jid: any) => Promise<{
         duration: any;
     } | null>;
