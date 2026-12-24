@@ -431,6 +431,30 @@ sock.sendMessage(jid, {
 })
 ```
 
+#### Chat Theme
+
+The colors and wallpaper everyone in a group or private chat sees. Only WhatsApp for Android shows them (WhatsApp Web can't). In a group where only admins edit the group info, you must be an admin.
+
+```javascript
+// --- Colors only
+sock.sendMessage(jid, { chatTheme: { colorScheme: 'Royal-Blue@Tonal' } })
+
+// --- Solid wallpaper (one color, or { light, dark }), optional doodle color with alpha
+sock.sendMessage(jid, { chatTheme: { wallpaper: { type: 'solid', color: '#FFEA28', doodleColor: '#0A0A0A40' } } })
+
+// --- Built-in wallpapers: 'default', 'stock' (id) or 'animated' ('gradient', 'iridescent', 'aurora', 'lavaLamp')
+sock.sendMessage(jid, { chatTheme: { wallpaper: { type: 'animated', id: 'aurora', dim: 0.3 } } })
+
+// --- Your own picture
+sock.sendMessage(jid, { chatTheme: { wallpaper: { type: 'custom', image: { url: './wallpaper.jpg' } } } })
+
+// --- Remove the theme
+sock.sendMessage(jid, { chatTheme: false })
+
+// --- Someone changed it: { id, theme (null when removed), timestamp, author?, authorAlt? }
+sock.ev.on('chat-theme.update', (change) => {})
+```
+
 #### Forward Message
 
 ```javascript
