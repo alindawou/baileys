@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: [20, 22, 24]
+        node-version: [22, 24]
 
     steps:
       - uses: actions/checkout@v6
@@ -24,8 +24,8 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - run: corepack enable
-      - run: yarn install --no-immutable
+      # no lockfile in the repository: install the declared dependencies with npm (yarn 4 would use Plug'n'Play)
+      - run: npm install --no-audit --no-fund
 
       - name: Check every file of lib parses
         run: find lib -name '*.js' -print0 | xargs -0 -n 50 node --check

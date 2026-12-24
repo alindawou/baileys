@@ -20,8 +20,9 @@ Ported from [`WhiskeySockets/Baileys`](https://github.com/WhiskeySockets/Baileys
 
 ### Changed
 - npm releases are published from GitHub Actions with trusted publishing (no npm token) when a `v*` tag is pushed, after the tests pass.
-- Tests run on every push and pull request (Node 20, 22 and 24).
-- The `preinstall` Node version check is removed: npm 12 no longer runs install scripts by default. `engines` still declares Node 20+.
+- Tests run on every push and pull request (Node 22 and 24).
+- The `preinstall` Node version check is removed: npm 12 no longer runs install scripts by default. `engines` declares the supported Node versions.
+- Node 22 or later is now required (`engines`: `>=22`). Node 20 reached its end of life in April 2026, and on Node 20 the bundled `@itsliaaa/starforge` needs the optional `better-sqlite3` package, without which it fails at runtime.
 
 ## 1.2.1 — 2026-12-24
 

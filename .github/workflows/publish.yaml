@@ -36,8 +36,8 @@ jobs:
             exit 1
           fi
 
-      - run: corepack enable
-      - run: yarn install --no-immutable
+      # no lockfile in the repository: install the declared dependencies with npm (yarn 4 would use Plug'n'Play)
+      - run: npm install --no-audit --no-fund
       - run: npm test
 
       - name: Publish to npm

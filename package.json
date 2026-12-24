@@ -7,10 +7,10 @@
    "type": "module",
    "scripts": {
       "start": "node app.js",
-      "test": "node --test --test-force-exit \"test/**/*.test.mjs\""
+      "test": "node --test --test-force-exit test/*.test.mjs"
    },
    "engines": {
-      "node": ">=20"
+      "node": ">=22"
    },
    "repository": {
       "type": "git",

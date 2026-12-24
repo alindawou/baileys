@@ -2,11 +2,11 @@ const major = parseInt(
     process.versions.node.split('.')[0],
     10
 );
-if (major < 20) {
+if (major < 22) {
     console.error(
-        `\nThis package requires Node.js 20+ to run reliably.\n` +
+        `\nThis package requires Node.js 22+ to run reliably.\n` +
         `   You are using Node.js ${process.versions.node}.\n` +
-        `   Please upgrade to Node.js 20+ to proceed.\n`
+        `   Please upgrade to Node.js 22+ to proceed.\n`
     );
     process.exit(1);
 }
