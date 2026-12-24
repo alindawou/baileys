@@ -73,3 +73,11 @@ test('a channel invite builds the "Follow channel" card', async () => {
     assert.equal(Buffer.from(card.jpegThumbnail).length, 2)
     await assert.rejects(lib.generateWAMessageContent({ channelInvite: { jid: '1@g.us' } }, { logger: undefined }), /newsletter jid/)
 })
+
+test('view items read the text of a channel question', () => {
+    const question = { questionMessage: { message: { extendedTextMessage: { text: 'Quelle ville ?', contextInfo: { isQuestion: true } } } } }
+    const node = { tag: 'messages', attrs: {}, content: [
+        { tag: 'message', attrs: { server_id: '5' }, content: [{ tag: 'plaintext', attrs: {}, content: proto.Message.encode(question).finish() }] }
+    ] }
+    assert.equal(nl.parseNewsletterViewItems(node)[0].text, 'Quelle ville ?')
+})
