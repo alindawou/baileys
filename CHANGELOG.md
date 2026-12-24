@@ -7,6 +7,7 @@
 - `channelInvite` message content: the "Follow channel" card (`newsletterFollowerInviteMessageV2`).
 
 ### Fixed
+- Answers to channel questions now reach the admins: questions carry `<meta questiontype="question"/>` like WhatsApp's own, and no `messageSecret`.
 - `newsletterFetchViews` returned no text for channel questions.
 - Channel notifications sent as a bare data object (`xwa2_notify_newsletter_on_join`, `xwa2_notify_newsletter_on_metadata_update`) were logged as invalid; settings changes now emit `newsletter-settings.update`.
 

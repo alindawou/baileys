@@ -54,6 +54,7 @@ test('a channel question wraps the text in questionMessage with isQuestion on th
     assert.equal(text?.text, 'Quelle ville ?')
     assert.equal(text?.contextInfo?.isQuestion, true)
     assert.equal(lib.normalizeMessageContent(msg).extendedTextMessage?.text, 'Quelle ville ?')
+    assert.equal(msg.messageContextInfo?.messageSecret, undefined)
     await assert.rejects(
         lib.generateWAMessageContent({ location: { degreesLatitude: 6.37, degreesLongitude: 2.39 }, question: true }, { logger: undefined }),
         /Only text messages/
