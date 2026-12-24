@@ -1,9 +1,11 @@
 name: Publish Package
 
+# Publishes to npm and GitHub Packages when a version tag (v1.2.3) is pushed.
+# npm uses trusted publishing (OIDC): no npm token is stored in the repository.
 on:
   push:
     tags:
-      - '*'
+      - 'v*'
 
 permissions:
   contents: read
@@ -21,22 +23,40 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-          scope: '@itsliaaa'
+          package-manager-cache: false
+
+      # trusted publishing needs npm 11.5.1 or later
+      - run: npm install -g npm@latest
+
+      - name: Check the tag matches package.json
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $VERSION"
+            exit 1
+          fi
 
       - run: corepack enable
       - run: yarn install --no-immutable
+      - run: npm test
 
       - name: Publish to npm
-        run: npm publish --access public --provenance --tag latest
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "$NAME@$VERSION is already on npm, skipping"
+          else
+            npm publish --access public --tag latest
+          fi
 
       - name: Setup GitHub Packages
         uses: actions/setup-node@v6
         with:
           node-version: 24
           registry-url: https://npm.pkg.github.com
-          scope: '@itsliaaa'
+          scope: '@alindawou'
+          package-manager-cache: false
 
       - name: Publish to GitHub Packages
         run: npm publish --tag latest
