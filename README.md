@@ -2086,6 +2086,8 @@ This fork is based on [`@itsliaaa/baileys`](https://github.com/itsliaaa/baileys)
 
 Enhanced and maintained by [alindawou](https://github.com/alindawou).
 
+Maintainer: [Block67](https://github.com/Block67).
+
 ### Disclaimer
 
 This project is not affiliated with, endorsed by or connected to WhatsApp or Meta. "WhatsApp" is a trademark of its owners. Use it in line with [WhatsApp's Terms of Service](https://www.whatsapp.com/legal/terms-of-service): do not use it for spam, bulk messaging or stalkerware. Accounts that break those terms can be banned; read [ANTI-BAN.md](ANTI-BAN.md). The software is provided as is, under the [MIT license](LICENSE).
