@@ -1,13 +1,32 @@
+export function pickNewsletterCreateResult(data: any): any;
+export function parseNewsletterCreateResponse(response: any, fallback?: {
+    name?: string;
+    description?: string;
+}): {
+    id: any;
+    owner: undefined;
+    name: any;
+    creation_time: number | undefined;
+    description: any;
+    invite: any;
+    subscribers: number | undefined;
+    verification: any;
+    picture: {
+        id: any;
+        directPath: any;
+    };
+    mute_state: any;
+};
 export function makeNewsletterSocket(config: any): {
     executeWMexQuery: (variables: any, queryId: any, dataPath: any) => Promise<any>;
     newsletterCreate: (name: any, description: any) => Promise<{
         id: any;
         owner: undefined;
         name: any;
-        creation_time: number;
+        creation_time: number | undefined;
         description: any;
         invite: any;
-        subscribers: number;
+        subscribers: number | undefined;
         verification: any;
         picture: {
             id: any;
