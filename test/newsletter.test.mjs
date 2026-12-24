@@ -26,3 +26,22 @@ test('newsletterCreate falls back to the requested name when the reply has no th
     assert.equal(parsed.invite, null)
     assert.equal(parsed.subscribers, undefined)
 })
+
+const { proto } = await import(`${ROOT}/WAProto/index.js`)
+
+test('view counts are read from <views_count> on posts and on nested statuses', () => {
+    const plaintext = (text) => ({ tag: 'plaintext', attrs: {}, content: proto.Message.encode({ conversation: text }).finish() })
+    const messages = { tag: 'messages', attrs: {}, content: [
+        { tag: 'message', attrs: { server_id: '101', id: 'A', t: '1766500000' }, content: [plaintext('Bonjour'), { tag: 'views_count', attrs: { count: '42' } }] },
+        { tag: 'message', attrs: { server_id: '102' }, content: [] }
+    ] }
+    assert.deepEqual(nl.parseNewsletterViewItems(messages), [
+        { serverId: 101, id: 'A', timestamp: 1766500000, views: 42, text: 'Bonjour' },
+        { serverId: 102, id: null, timestamp: null, views: null, text: null }
+    ])
+    const statuses = { tag: 'statuses', attrs: {}, content: [{ tag: 'status_list', attrs: {}, content: [
+        { tag: 'status', attrs: { server_id: '7' }, content: [{ tag: 'views_count', attrs: { count: '5' } }] }
+    ] }] }
+    assert.equal(nl.parseNewsletterViewItems(statuses)[0].views, 5)
+    assert.deepEqual(nl.parseNewsletterViewItems(undefined), [])
+})

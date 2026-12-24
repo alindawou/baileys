@@ -1545,7 +1545,12 @@ console.dir(newsletters, { depth: null })
 
 // --- Fetch newsletter messages
 const messages = sock.newsletterFetchMessages('jid', '1231111111111@newsletter', 50, 0, 0)
-console.dir(messages, { depth: null })
+console.dir(messages, { depth: null }) // each post also carries `views` when WhatsApp sends it
+
+// --- View counts of the latest posts or statuses (admins only)
+const posts = await sock.newsletterFetchViews('1231111111111@newsletter', { kind: 'post', count: 20 })
+const statuses = await sock.newsletterFetchViews('1231111111111@newsletter', { kind: 'status' })
+// [{ serverId, id, timestamp, views, text }]
 
 // --- Delete newsletter
 sock.newsletterDelete('1231111111111@newsletter')

@@ -1,3 +1,10 @@
+export function parseNewsletterViewItems(parent: any): {
+    serverId: number;
+    id: string | null;
+    timestamp: number | null;
+    views: number | null;
+    text: string | null;
+}[];
 export function pickNewsletterCreateResult(data: any): any;
 export function parseNewsletterCreateResponse(response: any, fallback?: {
     name?: string;
@@ -49,6 +56,16 @@ export function makeNewsletterSocket(config: any): {
     newsletterReactMessage: (jid: any, serverId: any, reaction: any) => Promise<void>;
     newsletterFetchMessages: (type: any, key: any, count: any, after: any, before: any) => Promise<{
         [k: string]: any;
+    }[]>;
+    newsletterFetchViews: (jid: string, options?: {
+        kind?: 'post' | 'status';
+        count?: number;
+    }) => Promise<{
+        serverId: number;
+        id: string | null;
+        timestamp: number | null;
+        views: number | null;
+        text: string | null;
     }[]>;
     subscribeNewsletterUpdates: (jid: any) => Promise<{
         duration: any;
