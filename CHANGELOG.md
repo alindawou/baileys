@@ -6,6 +6,10 @@
 - `sock.newsletterReactionMode(jid, 'ALL' | 'BASIC' | 'NONE')`: which reactions followers may leave on a channel.
 - `channelInvite` message content: the "Follow channel" card (`newsletterFollowerInviteMessageV2`).
 
+### Fixed
+- `newsletterFetchViews` returned no text for channel questions.
+- Channel notifications sent as a bare data object (`xwa2_notify_newsletter_on_join`, `xwa2_notify_newsletter_on_metadata_update`) were logged as invalid; settings changes now emit `newsletter-settings.update`.
+
 ## 1.2.0 — 2026-12-24
 
 ### Added

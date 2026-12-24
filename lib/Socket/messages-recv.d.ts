@@ -1,3 +1,11 @@
+export function readDirectNewsletterNotification(data: any): {
+    kind: 'join' | 'metadata_update';
+    id: string;
+    settingsUpdate?: {
+        id: string;
+        update: any;
+    };
+} | null;
 export function makeMessagesRecvSocket(config: any): {
     sendMessageAck: (node: any, errorCode: any) => Promise<void>;
     sendRetryRequest: (node: any, forceIncludeKeys?: boolean) => Promise<void>;
