@@ -47,6 +47,7 @@
    - [Live Location](#live-location)
    - [Event](#event)
    - [Group Invite](#group-invite)
+   - [Channel Invite](#channel-invite)
    - [Product](#product)
    - [Poll](#poll)
    - [Button Response](#button-response)
@@ -534,6 +535,21 @@ sock.sendMessage(jid, {
    }
 }, {
    quoted: message
+})
+```
+
+#### Channel Invite
+
+> [!NOTE]
+> Sends the "Follow channel" card. `thumbnail` (a JPEG buffer) is optional; without it the channel picture is used when it can be fetched.
+
+```javascript
+sock.sendMessage(jid, {
+   channelInvite: {
+      jid: '1231111111111@newsletter',
+      name: '@alindawou/baileys',
+      caption: 'Follow our channel for updates'
+   }
 })
 ```
 
@@ -1551,6 +1567,9 @@ sock.newsletterChangeOwner('1231111111111@newsletter', '6281111111111@s.whatsapp
 
 // --- Update newsletter
 sock.newsletterUpdate('1231111111111@newsletter', { name: '@alindawou/baileys' })
+
+// --- Allowed reactions on posts: 'ALL' (any emoji), 'BASIC' (default set) or 'NONE'
+sock.newsletterReactionMode('1231111111111@newsletter', 'BASIC')
 
 // --- Change name
 sock.newsletterUpdateName('1231111111111@newsletter', '@alindawou/baileys')

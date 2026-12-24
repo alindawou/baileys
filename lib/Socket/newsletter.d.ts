@@ -1,3 +1,4 @@
+export const NEWSLETTER_REACTION_MODES: ('ALL' | 'BASIC' | 'NONE')[];
 export function parseNewsletterViewItems(parent: any): {
     serverId: number;
     id: string | null;
@@ -42,6 +43,7 @@ export function makeNewsletterSocket(config: any): {
         mute_state: any;
     }>;
     newsletterUpdate: (jid: any, updates: any) => Promise<any>;
+    newsletterReactionMode: (jid: string, mode: 'ALL' | 'BASIC' | 'NONE') => Promise<any>;
     newsletterSubscribers: (jid: any) => Promise<any>;
     newsletterSubscribed: () => Promise<any>;
     newsletterMetadata: (type: any, key: any) => Promise<any>;

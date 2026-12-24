@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- `sock.newsletterReactionMode(jid, 'ALL' | 'BASIC' | 'NONE')`: which reactions followers may leave on a channel.
+- `channelInvite` message content: the "Follow channel" card (`newsletterFollowerInviteMessageV2`).
+
 ## 1.2.0 — 2026-12-24
 
 ### Added
