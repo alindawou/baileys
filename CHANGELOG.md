@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- [Block67](https://github.com/Block67) is listed as maintainer (README, `contributors` in `package.json`); `author` and `bugs` link to GitHub.
+
 ## 1.3.0 — 2026-12-24
 
 Ported from [`WhiskeySockets/Baileys`](https://github.com/WhiskeySockets/Baileys) (see `UPSTREAM_SYNC.md`).

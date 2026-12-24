@@ -33,7 +33,19 @@
       "whatsapp-web"
    ],
    "homepage": "https://github.com/alindawou/baileys#readme",
-   "author": "alindawou",
+   "author": {
+      "name": "alindawou",
+      "url": "https://github.com/alindawou"
+   },
+   "contributors": [
+      {
+         "name": "Block67",
+         "url": "https://github.com/Block67"
+      }
+   ],
+   "bugs": {
+      "url": "https://github.com/alindawou/baileys/issues"
+   },
    "license": "MIT",
    "dependencies": {
       "@itsliaaa/starforge": "0.0.0-alpha.13",
