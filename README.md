@@ -47,6 +47,7 @@
    - [Live Location](#live-location)
    - [Event](#event)
    - [Group Invite](#group-invite)
+   - [Channel Invite](#channel-invite)
    - [Product](#product)
    - [Poll](#poll)
    - [Button Response](#button-response)
@@ -534,6 +535,21 @@ sock.sendMessage(jid, {
    }
 }, {
    quoted: message
+})
+```
+
+#### Channel Invite
+
+> [!NOTE]
+> Sends the "Follow channel" card. `thumbnail` (a JPEG buffer) is optional; without it the channel picture is used when it can be fetched.
+
+```javascript
+sock.sendMessage(jid, {
+   channelInvite: {
+      jid: '1231111111111@newsletter',
+      name: '@alindawou/baileys',
+      caption: 'Follow our channel for updates'
+   }
 })
 ```
 

@@ -63,3 +63,13 @@ test('a channel question wraps the text in questionMessage with isQuestion on th
 test('channel reaction modes are the three WhatsApp offers', () => {
     assert.deepEqual(nl.NEWSLETTER_REACTION_MODES, ['ALL', 'BASIC', 'NONE'])
 })
+
+test('a channel invite builds the "Follow channel" card', async () => {
+    const msg = await lib.generateWAMessageContent({ channelInvite: { jid: '1@newsletter', name: 'Mougni', caption: 'Suivez-nous', thumbnail: Buffer.from([1, 2]) } }, { logger: undefined })
+    const card = msg.newsletterFollowerInviteMessageV2
+    assert.equal(card.newsletterJid, '1@newsletter')
+    assert.equal(card.newsletterName, 'Mougni')
+    assert.equal(card.caption, 'Suivez-nous')
+    assert.equal(Buffer.from(card.jpegThumbnail).length, 2)
+    await assert.rejects(lib.generateWAMessageContent({ channelInvite: { jid: '1@g.us' } }, { logger: undefined }), /newsletter jid/)
+})
