@@ -1,3 +1,5 @@
+> This notice was written by Lia Wynn ([itsliaaa](https://github.com/itsliaaa)), author of [`@itsliaaa/baileys`](https://github.com/itsliaaa/baileys), the project this fork is built on. It is kept here unchanged, with credit, as requested. "This fork" and the version numbers below refer to `@itsliaaa/baileys`.
+
 # Project Notice & Maintenance Policy
 
 ## Attribution and Credits

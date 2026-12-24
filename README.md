@@ -44,6 +44,7 @@
    - [Reaction](#reaction)
    - [Pin Message](#pin-message)
    - [Keep Chat](#keep-chat)
+   - [Chat Theme](#chat-theme)
    - [Forward Message](#forward-message)
    - [Contact](#contact)
    - [Location](#location)
@@ -101,6 +102,7 @@
    - [Events](#events)
 - [Fork Base](#fork-base)
 - [Credits](#credits)
+- [Disclaimer](#disclaimer)
 
 ### Highlights
 
@@ -2060,6 +2062,7 @@ sock.ev.on('groups.update', (update) => {})
 sock.ev.on('group-participants.update', (update) => {})
 sock.ev.on('group.join-request', (update) => {})
 sock.ev.on('group.member-tag.update', (update) => {})
+sock.ev.on('chat-theme.update', (update) => {})
 sock.ev.on('blocklist.set', (update) => {})
 sock.ev.on('blocklist.update', (update) => {})
 sock.ev.on('call', (update) => {})
@@ -2074,13 +2077,15 @@ sock.ev.on('settings.update', (update) => {})
 
 ### Fork Base
 
-This fork is based on [Baileys (GitHub)](https://github.com/WhiskeySockets/Baileys)
+This fork is based on [`@itsliaaa/baileys`](https://github.com/itsliaaa/baileys) by Lia Wynn, itself based on [Baileys](https://github.com/WhiskeySockets/Baileys) by WhiskeySockets. Fixes and features from Baileys are still ported here by hand: see [UPSTREAM_SYNC.md](UPSTREAM_SYNC.md).
 
 ### Credits
 
-Full credit is attributed to the original maintainers and contributors of Baileys:
-- [purpshell](https://github.com/purpshell)
-- [jlucaso1](https://github.com/jlucaso1)
-- [adiwajshing](https://github.com/adiwajshing)
+- [Lia Wynn (itsliaaa)](https://github.com/itsliaaa), author of [`@itsliaaa/baileys`](https://github.com/itsliaaa/baileys), on which this fork is built (interactive messages, albums, sticker packs, SQLite auth state and much more). See [NOTICE.md](NOTICE.md).
+- The maintainers and contributors of [Baileys](https://github.com/WhiskeySockets/Baileys), including [purpshell](https://github.com/purpshell), [jlucaso1](https://github.com/jlucaso1) and [adiwajshing](https://github.com/adiwajshing).
 
-Enhanced and maintained by [alindawou](https://github.com/alindawou)
+Enhanced and maintained by [alindawou](https://github.com/alindawou).
+
+### Disclaimer
+
+This project is not affiliated with, endorsed by or connected to WhatsApp or Meta. "WhatsApp" is a trademark of its owners. Use it in line with [WhatsApp's Terms of Service](https://www.whatsapp.com/legal/terms-of-service): do not use it for spam, bulk messaging or stalkerware. Accounts that break those terms can be banned; read [ANTI-BAN.md](ANTI-BAN.md). The software is provided as is, under the [MIT license](LICENSE).
