@@ -233,7 +233,7 @@ Rules:
 The version declared in `lib/Defaults/index.js` must stay valid.
 
 ```js
-const version = [2, 3000, 1060532718]; // update regularly
+const version = [2, 3000, 1060696341]; // update regularly
 ```
 
 To get the current valid version:

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.1 — 2026-12-24
 
 ### Added
 - `sock.newsletterReactionMode(jid, 'ALL' | 'BASIC' | 'NONE')`: which reactions followers may leave on a channel.
@@ -10,6 +10,9 @@
 - Answers to channel questions now reach the admins: questions carry `<meta questiontype="question"/>` like WhatsApp's own, and no `messageSecret`.
 - `newsletterFetchViews` returned no text for channel questions.
 - Channel notifications sent as a bare data object (`xwa2_notify_newsletter_on_join`, `xwa2_notify_newsletter_on_metadata_update`) were logged as invalid; settings changes now emit `newsletter-settings.update`.
+
+### Changed
+- Default WhatsApp Web version bumped to `2.3000.1060696341`.
 
 ## 1.2.0 — 2026-12-24
 
