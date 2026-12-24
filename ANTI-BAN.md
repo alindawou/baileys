@@ -163,6 +163,27 @@ sock.ev.on('connection.update', async ({ connection, lastDisconnect }) => {
 - Duration: 24h to 7 days
 - Solution: stop all activity, wait, then resume slowly
 
+### Messages that are not delivered
+A refused message comes back through `messages.update` with `status: WAMessageStatus.ERROR` and the
+error code in `messageStubParameters[0]`:
+- `463`: the account is restricted, or has no privacy token for this contact. Starting new chats is
+  blocked; existing chats still work. The library asks for a new token once, in the background.
+  **Do not resend**: every retry counts as one more attempt to reach someone.
+- `479`: the server rejected the stanza (stale device session or malformed addressing).
+
+```js
+import { WAMessageStatus } from '@alindawou/baileys';
+
+sock.ev.on('messages.update', (updates) => {
+    for (const { key, update } of updates) {
+        if (update.status !== WAMessageStatus.ERROR) continue; // ERROR is 0: never test it as a boolean
+        const code = update.messageStubParameters?.[0];
+        if (code === '463') pauseNewChats(); // slow down, do not retry
+        console.warn(`Message ${key.id} to ${key.remoteJid} not delivered (${code})`);
+    }
+});
+```
+
 ### Permanent ban or logout
 - `DisconnectReason.loggedOut` (401): the device was unlinked, or the number was banned. The session files are no longer valid.
 - `DisconnectReason.forbidden` (403): WhatsApp refuses the account (banned or restricted).

@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- `sock.newsletterFetchViews(jid, { kind, count })`: view counts of a channel's latest posts or statuses (admins only). `newsletterFetchMessages` also keeps `views` on each post.
+- Channel statuses (24 h): `sendMessage(newsletterJid, content, { newsletterStatus: true })`.
+- Channel questions: `sendMessage(newsletterJid, { text, question: true })`; followers answer with a Reply button.
+- ANTI-BAN.md: how to read undelivered messages (463, 479) from `messages.update`.
+
+### Fixed
+- `newsletterCreate` reads the new `xwa2_notify_newsletter_on_join` key; it failed since WhatsApp stopped filling `xwa2_newsletter_create`.
+- The newsletter layer used `logger` without defining it, so a post that failed to decode threw.
+
 ## 1.1.0 — 2026-12-23
 
 Synced with [`@itsliaaa/baileys`](https://github.com/itsliaaa/baileys) 0.5.6 (from 0.3.16).
