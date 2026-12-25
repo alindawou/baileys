@@ -541,6 +541,7 @@ export function makeCommunitiesSocket(config: any): {
     }>;
     fetchNewChatMessageCap: () => Promise<any>;
 };
+export function communityNodes(result: any): any[];
 export function extractCommunityMetadata(result: any): {
     id: any;
     subject: any;

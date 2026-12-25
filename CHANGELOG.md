@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Fixed
+- Communities: `communityMetadata`, `communityFetchAllParticipating`, `communityGetInviteInfo` and `communityUpdateDescription` read the `<group>` node WhatsApp now sends for a community (they failed with `Cannot read properties of undefined (reading 'attrs')`, and the participating list came back empty). `size` comes from the group's own count.
+
+### Known issues
+- WhatsApp answers `bad-request` to `communitySettingUpdate`, `communityMemberAddMode`, `communityJoinApprovalMode` and `communityToggleEphemeral` on a community (tested 2026-12-25); set them on its groups.
+
 ### Changed
 - [Block67](https://github.com/Block67) is listed as maintainer (README, `contributors` in `package.json`); `author` and `bugs` link to GitHub.
 

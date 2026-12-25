@@ -34,3 +34,34 @@ test('community metadata reads the announcement group, participant numbers and a
     assert.equal(meta.participants[0].phoneNumber, '22900000000@s.whatsapp.net')
     assert.equal(meta.participants[0].admin, 'admin')
 })
+
+// WhatsApp answers community queries with <group> nodes (observed 2026-12-25)
+const communityGroupNode = (extra = []) => ({
+    tag: 'group', attrs: { id: '120363430442004486', subject: 'Commu', size: '3', creation: '1798195790', addressing_mode: 'lid' }, content: [
+        { tag: 'description', attrs: { id: 'D1' }, content: [{ tag: 'body', attrs: {}, content: Buffer.from('Ma description') }] },
+        { tag: 'parent', attrs: { default_membership_approval_mode: 'request_required' } },
+        ...extra
+    ]
+})
+
+test('community metadata reads the <group> node WhatsApp sends', () => {
+    const meta = communities.extractCommunityMetadata({ tag: 'iq', attrs: {}, content: [communityGroupNode()] })
+    assert.equal(meta.id, '120363430442004486@g.us')
+    assert.equal(meta.subject, 'Commu')
+    assert.equal(meta.desc, 'Ma description')
+    assert.equal(meta.descId, 'D1')
+    assert.equal(meta.isCommunity, true)
+    assert.equal(meta.size, 3)
+})
+
+test('the participating list keeps only the communities', () => {
+    const plainGroup = { tag: 'group', attrs: { id: '120363413879122196', subject: 'Groupe' }, content: [] }
+    const nodes = communities.communityNodes({ tag: 'iq', attrs: {}, content: [{ tag: 'groups', attrs: {}, content: [plainGroup, communityGroupNode()] }] })
+    assert.deepEqual(nodes.map(n => n.attrs.subject), ['Commu'])
+    const older = communities.communityNodes({ tag: 'iq', attrs: {}, content: [{ tag: 'communities', attrs: {}, content: [{ tag: 'community', attrs: { id: '1' } }] }] })
+    assert.equal(older.length, 1)
+})
+
+test('a reply without any community says so', () => {
+    assert.throws(() => communities.extractCommunityMetadata({ tag: 'iq', attrs: {}, content: [] }), /No community/)
+})
