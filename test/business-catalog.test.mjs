@@ -55,5 +55,7 @@ test('collections keep their products and review status', () => {
 test('the endpoint and query ids are the ones WhatsApp Web uses', () => {
     assert.equal(socket.CATALOG_GRAPHQL_ENDPOINT, 'https://graph.whatsapp.com/graphql/catalog')
     assert.match(socket.CATALOG_GRAPHQL_ACCESS_TOKEN, /^WA\|\d+\|[0-9a-f]{32}$/)
-    assert.deepEqual(Object.keys(socket.CatalogQueryIds), ['CATALOG', 'COLLECTIONS'])
+    assert.equal(socket.CatalogQueryIds.CATALOG, '29516483177936279')
+    assert.equal(socket.CatalogQueryIds.COLLECTIONS, '29398139243143451')
+    assert.ok(Object.values(socket.CatalogQueryIds).every(id => /^\d+$/.test(id)))
 })

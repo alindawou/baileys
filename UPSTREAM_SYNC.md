@@ -37,6 +37,7 @@ git log --no-merges --format='%h %cs %s' 247bdfc414..upstream/master | grep -E '
 | `feat/chat-themes` | `95adc2b9a5`, `2d0b3c0606` | chat themes, `chat-theme.update` |
 | `feat/status-audience` | `03147bf951`, `f283d80a35`, `aea25b2762`, `d0a2533d78`, `dd5d706c1b` | close friends and custom list statuses, `updateStatusAudience` |
 | `fix/catalog-graphql` | `4f1b4003a8` (public part) | `getCatalog` / `getCollections` over WA Web's catalog GraphQL with the public app token, any business (ours included); own-catalog writes over Facebook GraphQL not ported |
+| `feat/catalog-writes` | `25713f1d64`, `cf8e080248`, `b9c6eedf07`, `89e46ff470` (parts) | product create, edit, delete and visibility, collections create, edit, delete, single product and own catalog over Facebook GraphQL with the business token; collection reorder, cart and orders over GraphQL not ported |
 
 Real checks (2026-12-24): group invite card and channel quiz shown on the phone. The chat theme was accepted by
 the server but not shown yet on the test phone (to confirm). A group invite card needs a personal (v4) invite

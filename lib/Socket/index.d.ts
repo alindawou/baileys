@@ -151,6 +151,27 @@ declare function makeWASocket(config: any): ConversationForms & MessageRouters &
         cursor?: string;
     }) => Promise<ReturnType<typeof import('../Utils/business.js').parseCatalogGraphQL>>;
     getCollections: (jid?: string, limit?: number) => Promise<ReturnType<typeof import('../Utils/business.js').parseCollectionsGraphQL>>;
+    /** Our own catalog as its owner sees it, hidden and pending products included. WhatsApp Business only. */
+    getOwnCatalog: ({ limit, cursor }?: {
+        limit?: number;
+        cursor?: string;
+    }) => Promise<ReturnType<typeof import('../Utils/business.js').parseCatalogGraphQL>>;
+    /** One product with all its images; ours by default. Undefined when the catalog does not exist. */
+    getCatalogProduct: (productId: string, jid?: string) => Promise<ReturnType<typeof import('../Utils/business.js').parseProductGraphQL> | undefined>;
+    createCollection: (name: string, productIds: string[]) => Promise<{
+        id: string;
+        reviewStatus: string;
+    }>;
+    updateCollection: (id: string, update: {
+        name?: string;
+        add?: string[];
+        remove?: string[];
+    }) => Promise<{
+        id: string;
+        reviewStatus: string;
+    }>;
+    deleteCollections: (ids: string[]) => Promise<void>;
+    setProductVisibility: (productId: string, visible: boolean) => Promise<void>;
     productCreate: (create: any) => Promise<{
         id: any;
         imageUrls: {

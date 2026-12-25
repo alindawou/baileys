@@ -21,6 +21,25 @@ export function parseProductGraphQL(product: any): {
     currency: string;
     isHidden: boolean;
 };
+/** `product_info` of the catalog add/edit mutations; images must already be uploaded. */
+export function toProductGraphQLInput(product: any): {
+    name: string;
+    media: {
+        image: {
+            url: string;
+        }[];
+    };
+    is_hidden?: boolean;
+    description?: string;
+    url?: string;
+    retailer_id?: string;
+    currency?: string;
+    price?: string;
+    compliance_info?: {
+        country_code_origin: string;
+    };
+    compliance_category?: 'COUNTRY_ORIGIN_EXEMPT';
+};
 export function parseCatalogGraphQL(response: any): {
     products: ReturnType<typeof parseProductGraphQL>[];
     nextPageCursor?: string;
