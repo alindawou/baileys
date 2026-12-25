@@ -1,6 +1,6 @@
 {
    "name": "@alindawou/baileys",
-   "version": "1.3.2",
+   "version": "1.3.3",
    "description": "Enhanced Baileys — WhatsApp Web API with interactive messages, albums, sticker packs, SQLite auth state and more.",
    "main": "lib/index.js",
    "types": "lib/index.d.ts",

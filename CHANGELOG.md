@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.3 — 2026-12-25
 
 ### Fixed
 - `productCreate`, `productUpdate` and `productDelete` work again: they go to Facebook GraphQL with the business's own token, like WhatsApp Web, instead of the `w:biz:catalog` IQ WhatsApp no longer answers. The token comes from a nonce exchange with WhatsApp (two IQs and a `wa_ad_account_nonce` notification), is cached, and is fetched again once if Facebook rejects it. WhatsApp Business accounts only. Prices are in thousandths of the currency (5 000 XOF = `5000000`). Ported from `WhiskeySockets/Baileys` (`25713f1d64`, `cf8e080248`, `b9c6eedf07`, `89e46ff470`).
