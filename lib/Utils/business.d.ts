@@ -6,6 +6,28 @@ export function parseCatalogNode(node: any): {
     products: any;
     nextPageCursor: any;
 };
+export function parseProductGraphQL(product: any): {
+    id: string;
+    imageUrls: { requested: string; original: string };
+    images: { requested: string; original: string }[];
+    reviewStatus: { whatsapp: string };
+    availability: 'in stock' | 'out of stock';
+    name: string;
+    retailerId?: string;
+    url?: string;
+    description: string;
+    price: number;
+    salePrice?: number;
+    currency: string;
+    isHidden: boolean;
+};
+export function parseCatalogGraphQL(response: any): {
+    products: ReturnType<typeof parseProductGraphQL>[];
+    nextPageCursor?: string;
+};
+export function parseCollectionsGraphQL(response: any): {
+    collections: { id: string; name: string; products: ReturnType<typeof parseProductGraphQL>[]; status: { status: string; canAppeal: boolean } }[];
+};
 export function parseCollectionsNode(node: any): {
     collections: any;
 };

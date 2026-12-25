@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- `getCatalog` and `getCollections` work again: they read any business catalog (yours by default) over WhatsApp Web's catalog GraphQL (`graph.whatsapp.com/graphql/catalog`, public app token, no session data sent) instead of the `w:biz:catalog` IQ WhatsApp no longer answers. Products also carry every image (`images`), `salePrice` and real `availability`. An account without a business catalog throws a 404 error. Pages hold at least 10 products. Ported from `WhiskeySockets/Baileys` (`4f1b4003a8`).
+
 ## 1.3.1 — 2026-12-25
 
 ### Fixed
