@@ -7,17 +7,13 @@ export function makeBusinessSocket(config: any): {
         };
         products: any;
     }>;
-    getCatalog: ({ jid, limit, cursor }: {
-        jid: any;
-        limit: any;
-        cursor: any;
-    }) => Promise<{
-        products: any;
-        nextPageCursor: any;
-    }>;
-    getCollections: (jid: any, limit?: number) => Promise<{
-        collections: any;
-    }>;
+    /** Any business catalog, ours by default, over WhatsApp Web's catalog GraphQL. At least 10 products per page. */
+    getCatalog: ({ jid, limit, cursor }?: {
+        jid?: string;
+        limit?: number;
+        cursor?: string;
+    }) => Promise<ReturnType<typeof import('../Utils/business.js').parseCatalogGraphQL>>;
+    getCollections: (jid?: string, limit?: number) => Promise<ReturnType<typeof import('../Utils/business.js').parseCollectionsGraphQL>>;
     productCreate: (create: any) => Promise<{
         id: any;
         imageUrls: {
