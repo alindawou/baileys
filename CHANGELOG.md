@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.1 — 2026-12-25
 
 ### Fixed
 - Communities: `communityMetadata`, `communityFetchAllParticipating`, `communityGetInviteInfo` and `communityUpdateDescription` read the `<group>` node WhatsApp now sends for a community (they failed with `Cannot read properties of undefined (reading 'attrs')`, and the participating list came back empty). `size` comes from the group's own count.
