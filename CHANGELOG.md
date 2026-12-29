@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.5](https://github.com/alindawou/baileys/compare/v1.3.4...v1.3.5) (2026-12-29)
+
+
+### Fixed
+
+* **media:** keep the mimetype when the thumbnail can't be made ([73b01af](https://github.com/alindawou/baileys/commit/73b01af0aa23babc11176e46aec2eb683d561beb))
+* **media:** keep the mimetype when the thumbnail can't be made ([5f59610](https://github.com/alindawou/baileys/commit/5f59610d2394db60ab6de1e0537603b09a22fd90))
+* **qr:** update starforge to 0.3.3 and follow its new QR API ([e37d8f9](https://github.com/alindawou/baileys/commit/e37d8f97cc2b8ceccf363551bacda582dc375674))
+
 ## 1.3.4 — 2026-12-29
 
 ### Security
