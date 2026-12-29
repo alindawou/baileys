@@ -142,6 +142,7 @@ This fork designed for production use with a focus on clarity and safety:
 
 - Via `package.json`
 
+<!-- x-release-please-start-version -->
 ```json
 # NPM (pin an exact version, then upgrade on purpose after reading CHANGELOG.md)
 "dependencies": {
@@ -153,6 +154,7 @@ This fork designed for production use with a focus on clarity and safety:
    "@alindawou/baileys": "github:alindawou/baileys#v1.3.4"
 }
 ```
+<!-- x-release-please-end -->
 
 - Via terminal
 

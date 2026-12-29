@@ -5,6 +5,8 @@ on:
     branches:
       - '**'
   pull_request:
+  # started by release-please.yml on its pull request
+  workflow_dispatch:
 
 permissions:
   contents: read

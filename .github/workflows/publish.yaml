@@ -1,6 +1,6 @@
 name: Publish Package
 
-# Runs when a version tag (v1.2.3) is pushed.
+# Runs when a version tag (v1.2.3) is pushed by hand, or started by release-please.yml on the tag it created.
 # npm: trusted publishing (OIDC, no npm token in the repository) with staged publishing:
 # the version waits on npmjs.com until a maintainer approves it with 2FA
 # (Staged Packages tab, or `npm stage approve <stage-id>`).
@@ -9,6 +9,7 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: read

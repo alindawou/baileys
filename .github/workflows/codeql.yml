@@ -6,6 +6,8 @@ on:
   pull_request:
   schedule:
     - cron: '41 6 * * 1'
+  # started by release-please.yml on its pull request
+  workflow_dispatch:
 
 permissions:
   contents: read
