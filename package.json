@@ -48,7 +48,7 @@
    },
    "license": "MIT",
    "dependencies": {
-      "@itsliaaa/starforge": "0.0.0-alpha.13",
+      "@itsliaaa/starforge": "0.3.3",
       "whatsapp-rust-bridge": "0.5.5"
    },
    "peerDependencies": {
