@@ -12,17 +12,42 @@ on:
 
 permissions:
   contents: read
-  packages: write
-  id-token: write
 
 jobs:
-  publish:
+  # separate job: dependencies and tests never run with the publishing rights
+  test:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      # no lockfile in the repository: install the declared dependencies with npm (yarn 4 would use Plug'n'Play)
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm audit --audit-level=high
+      - run: npm test
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
@@ -38,10 +63,6 @@ jobs:
             echo "Tag $GITHUB_REF_NAME does not match package.json version $VERSION"
             exit 1
           fi
-
-      # no lockfile in the repository: install the declared dependencies with npm (yarn 4 would use Plug'n'Play)
-      - run: npm install --no-audit --no-fund
-      - run: npm test
 
       - name: Pick the dist-tag
         id: tag
@@ -64,7 +85,7 @@ jobs:
           fi
 
       - name: Setup GitHub Packages
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 24
           registry-url: https://npm.pkg.github.com
