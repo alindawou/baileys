@@ -48,14 +48,13 @@
    },
    "license": "MIT",
    "dependencies": {
-      "@itsliaaa/starforge": "0.0.0-alpha.13",
+      "@itsliaaa/starforge": "0.3.3",
       "whatsapp-rust-bridge": "0.5.5"
    },
    "peerDependencies": {
       "@napi-rs/image": "^1.12.0",
       "better-sqlite3": ">=11.0.0",
       "jimp": "^1.6.0",
-      "qr": ">=0.5.0",
       "sharp": ">=0.33.0",
       "ws": "^8.13.0"
    },
@@ -67,9 +66,6 @@
          "optional": true
       },
       "jimp": {
-         "optional": true
-      },
-      "qr": {
          "optional": true
       },
       "sharp": {
