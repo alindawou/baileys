@@ -100,6 +100,7 @@
    - [Business Management](#business-management)
    - [Privacy Management](#privacy-management)
    - [Events](#events)
+- [Who Uses This?](#who-uses-this)
 - [Fork Base](#fork-base)
 - [Credits](#credits)
 - [Disclaimer](#disclaimer)
@@ -2074,6 +2075,16 @@ sock.ev.on('newsletter-participants.update', (update) => {})
 sock.ev.on('newsletter-settings.update', (update) => {})
 sock.ev.on('settings.update', (update) => {})
 ```
+
+### Who Uses This?
+
+Using this library in a project, a bot or a company? Tell us: it shows what matters when we fix bugs and choose features. This package has no telemetry, so this list is the only way we know.
+
+Open a pull request that adds a line below. Never include a phone number, a session file or a token.
+
+| Project | What it does |
+|---|---|
+| *Yours here* | |
 
 ### Fork Base
 
