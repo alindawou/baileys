@@ -100,6 +100,7 @@
    - [Business Management](#business-management)
    - [Privacy Management](#privacy-management)
    - [Events](#events)
+- [Who Uses This?](#who-uses-this)
 - [Fork Base](#fork-base)
 - [Credits](#credits)
 - [Disclaimer](#disclaimer)
@@ -144,12 +145,12 @@ This fork designed for production use with a focus on clarity and safety:
 ```json
 # NPM (pin an exact version, then upgrade on purpose after reading CHANGELOG.md)
 "dependencies": {
-   "@alindawou/baileys": "1.3.3"
+   "@alindawou/baileys": "1.3.4"
 }
 
 # GitHub, at a release tag
 "dependencies": {
-   "@alindawou/baileys": "github:alindawou/baileys#v1.3.3"
+   "@alindawou/baileys": "github:alindawou/baileys#v1.3.4"
 }
 ```
 
@@ -2074,6 +2075,16 @@ sock.ev.on('newsletter-participants.update', (update) => {})
 sock.ev.on('newsletter-settings.update', (update) => {})
 sock.ev.on('settings.update', (update) => {})
 ```
+
+### Who Uses This?
+
+Using this library in a project, a bot or a company? Tell us: it shows what matters when we fix bugs and choose features. This package has no telemetry, so this list is the only way we know.
+
+Open a pull request that adds a line below. Never include a phone number, a session file or a token.
+
+| Project | What it does |
+|---|---|
+| *Yours here* | |
 
 ### Fork Base
 

@@ -22,7 +22,7 @@ const sendTestMessages = async (sock) => {
    if (testSent) return
    testSent = true
 
-   console.log('\nStarting test sequence to', TEST_JID, '...\n')
+   console.log('\nStarting test sequence...\n')
 
    // 1. Text simple
    await sock.sendMessage(TEST_JID, { text: 'Hello! This is a test from @alindawou/baileys.' })

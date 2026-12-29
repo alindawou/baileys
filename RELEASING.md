@@ -6,11 +6,14 @@ trusted publishing (OIDC), and every npm release waits for a maintainer's approv
 
 ## Steps
 
-1. On `main`, with the tests green:
+1. On a branch `chore/release-1.3.1` made from an up-to-date `main` (`main` only accepts pull requests):
    - set `version` in `package.json` (semver: `1.3.x` fixes, `1.x.0` features, `2.0.0` API changes);
    - move the changes to a new section of `CHANGELOG.md`, dated.
-2. Commit (`chore(release): 1.3.1`), push `main`, then tag and push the tag:
+   - set the same version in the install examples of `README.md`.
+2. Commit (`chore(release): 1.3.1`), push the branch, open a pull request and merge it once the checks
+   pass. Then tag `main` and push the tag:
    ```bash
+   git switch main && git pull
    git tag -a v1.3.1 -m "v1.3.1"
    git push origin v1.3.1
    ```
