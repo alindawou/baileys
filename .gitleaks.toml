@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public values shipped in WhatsApp Web, not ours: protocol dictionary key (lib/WABinary/constants.js) and catalog app token (lib/Socket/business-graphql.js)"
+regexTarget = "line"
+regexes = [
+  '''AIzaSyDR5yfaG7OG8sMTUj8kfQEb8T9pN8BM6Lk''',
+  '''WA\|787118555984857\|7bb1544a3599aa180ac9a3f7688ba243''',
+]

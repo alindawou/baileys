@@ -14,7 +14,8 @@ trusted publishing (OIDC), and every npm release waits for a maintainer's approv
    git tag -a v1.3.1 -m "v1.3.1"
    git push origin v1.3.1
    ```
-3. The workflow checks the tag matches `package.json`, runs the tests, then:
+3. The workflow runs `npm audit` (stops on a high or critical vulnerability) and the tests, checks the tag
+   matches `package.json`, then:
    - **npm**: stages the version (`npm stage publish --provenance`). It is not installable yet.
    - **GitHub Packages**: publishes it directly.
 4. Approve the npm release: npmjs.com → the package → **Staged Packages** → **Approve**, confirmed with
