@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.4 — 2026-12-29
+
+### Security
+- Event buffer: a chat, contact or group id such as `__proto__` changed `Object.prototype` for the whole process, and its event was lost. Key store transactions treat such ids like any other too.
+- Catalog images: only a URL whose host is really under `whatsapp.net` counts as already uploaded. `https://x.whatsapp.net.example.com`, or a file with `.whatsapp.net` in its name, was sent as is.
+- Upload token: the base64 padding is removed with a linear regular expression.
+
+### Added
+- [SECURITY.md](SECURITY.md): how to report a vulnerability privately. The repository is now checked by `npm audit`, CodeQL, gitleaks and Dependabot.
+- README: [Who Uses This?](README.md#who-uses-this), to list your project.
+
 ## 1.3.3 — 2026-12-25
 
 ### Fixed
