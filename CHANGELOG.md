@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- `@itsliaaa/starforge` 0.3.3 (was 0.0.0-alpha.13). `printQRInTerminal` follows its new QR API and no longer needs the `qr` package, removed from the optional peer dependencies. `connection.update` still carries `ascii` and `getPngBuffer`.
+
 ## 1.3.3 — 2026-12-25
 
 ### Fixed
