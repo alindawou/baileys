@@ -31,7 +31,8 @@ trusted publishing (OIDC), and every npm release waits for a maintainer's approv
 When: security fixes and broken connections right away, small fixes grouped about once a week, features once
 tested with a real session.
 
-The workflow needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
+The workflow needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**,
+in the `alindawou` organization first, then in this repository.
 
 ### By hand
 
